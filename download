@@ -1,0 +1,837 @@
+import { Link } from 'react-router-dom';
+import { courses } from '../data/courses';
+import { motion } from 'motion/react';
+import { Search, ArrowRight, Code2 } from 'lucide-react';
+
+export default function Home() {
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Hero Section */}
+      <section className="bg-white py-24 px-4 text-center relative overflow-hidden">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="max-w-4xl mx-auto relative z-10"
+        >
+          <h1 className="text-6xl md:text-8xl font-black mb-6 tracking-tighter leading-none">
+            Learn With <span className="text-brand-gradient">Global Technology</span>
+          </h1>
+          <p className="text-xl md:text-2xl font-medium text-gray-500 mb-12 max-w-2xl mx-auto">
+            Master the world's most popular programming languages with our comprehensive, interactive tutorials.
+          </p>
+          
+          <div className="max-w-xl mx-auto relative mb-12">
+            <input 
+              type="text" 
+              placeholder="Search our tutorials, e.g. Python" 
+              className="w-full h-16 rounded-full pl-8 pr-20 bg-gray-100 text-gray-900 text-lg focus:outline-none focus:ring-4 focus:ring-brand-turquoise/20 transition-all border-2 border-transparent focus:border-brand-turquoise/30"
+            />
+            <button className="absolute right-2 top-2 bottom-2 bg-brand-gradient text-white px-8 rounded-full flex items-center justify-center transition-all hover:scale-105 active:scale-95 shadow-lg shadow-brand-turquoise/20">
+              <Search className="w-6 h-6" />
+            </button>
+          </div>
+          
+          <div className="flex flex-wrap justify-center gap-4">
+            <Link to="/courses" className="px-8 py-4 bg-brand-gradient text-white rounded-full font-bold text-lg hover:shadow-xl hover:shadow-brand-turquoise/30 transition-all hover:-translate-y-1">
+              Start Learning Now
+            </Link>
+            <Link to="/courses" className="px-8 py-4 bg-gray-100 text-gray-900 rounded-full font-bold text-lg hover:bg-gray-200 transition-all">
+              Browse All Courses
+            </Link>
+          </div>
+        </motion.div>
+        
+        {/* Background Decorative Elements */}
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-brand-turquoise/5 rounded-full blur-3xl -mr-64 -mt-64"></div>
+        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-brand-aqua/5 rounded-full blur-3xl -ml-64 -mb-64"></div>
+      </section>
+
+      <main className="max-w-[1400px] mx-auto px-4 py-12">
+        {/* HTML Section */}
+        <div className="bg-gray-50 rounded-[3rem] p-8 md:p-16 mb-20 flex flex-col md:flex-row items-center gap-12 border border-gray-100 shadow-sm">
+          <div className="flex-1">
+            <h2 className="text-5xl md:text-7xl font-black mb-6 tracking-tighter">HTML</h2>
+            <p className="text-xl text-gray-600 mb-10 leading-relaxed">The language for building web pages. The foundation of every website on the planet.</p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link to="/course/html-css" className="bg-brand-gradient text-white text-center px-10 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-brand-turquoise/20 transition-all">
+                Learn HTML
+              </Link>
+              <Link to="/course/html-css" className="bg-white text-gray-900 border border-gray-200 text-center px-10 py-4 rounded-full font-bold hover:bg-gray-50 transition-all">
+                HTML Reference
+              </Link>
+            </div>
+          </div>
+          <div className="flex-1 w-full bg-white p-8 rounded-3xl shadow-xl border border-gray-100 font-mono text-sm relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-1 bg-brand-gradient"></div>
+            <div className="flex items-center gap-2 mb-6">
+              <div className="w-3 h-3 rounded-full bg-red-400"></div>
+              <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
+              <div className="w-3 h-3 rounded-full bg-green-400"></div>
+              <span className="ml-2 text-gray-400 text-xs">index.html</span>
+            </div>
+            <pre className="text-gray-800 overflow-x-auto">
+              {`<!DOCTYPE html>
+<html>
+<head>
+<title>Page Title</title>
+</head>
+<body>
+
+<h1>This is a Heading</h1>
+<p>This is a paragraph.</p>
+
+</body>
+</html>`}
+            </pre>
+          </div>
+        </div>
+
+        {/* CSS Section */}
+        <div className="bg-white rounded-[3rem] p-8 md:p-16 mb-20 flex flex-col md:flex-row-reverse items-center gap-12 border border-gray-100 shadow-sm relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-1 h-full bg-brand-gradient opacity-20"></div>
+          <div className="flex-1">
+            <h2 className="text-5xl md:text-7xl font-black mb-6 tracking-tighter">CSS</h2>
+            <p className="text-xl text-gray-600 mb-10 leading-relaxed">The language for styling web pages. Control the layout, colors, and fonts of your site.</p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link to="/course/html-css" className="bg-brand-gradient text-white text-center px-10 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-brand-turquoise/20 transition-all">
+                Learn CSS
+              </Link>
+              <Link to="/course/html-css" className="bg-white text-gray-900 border border-gray-200 text-center px-10 py-4 rounded-full font-bold hover:bg-gray-50 transition-all">
+                CSS Reference
+              </Link>
+            </div>
+          </div>
+          <div className="flex-1 w-full bg-gray-50 p-8 rounded-3xl shadow-xl border border-gray-100 font-mono text-sm relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-1 bg-brand-gradient"></div>
+            <div className="flex items-center gap-2 mb-6">
+              <div className="w-3 h-3 rounded-full bg-red-400"></div>
+              <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
+              <div className="w-3 h-3 rounded-full bg-green-400"></div>
+              <span className="ml-2 text-gray-400 text-xs">style.css</span>
+            </div>
+            <pre className="text-gray-800 overflow-x-auto">
+              {`body {
+  background-color: lightblue;
+}
+
+h1 {
+  color: white;
+  text-align: center;
+}
+
+p {
+  font-family: verdana;
+  font-size: 20px;
+}`}
+            </pre>
+          </div>
+        </div>
+
+        {/* Mega Examples Grid for HTML/CSS */}
+        <div className="mb-20">
+          <h3 className="text-3xl font-black tracking-tighter mb-8 text-center">HTML & CSS Examples</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              { title: 'HTML Headings', code: '<h1>H1</h1>\n<h2>H2</h2>\n<h3>H3</h3>' },
+              { title: 'HTML Paragraphs', code: '<p>Paragraph 1</p>\n<p>Paragraph 2</p>' },
+              { title: 'HTML Links', code: '<a href="#">Link</a>' },
+              { title: 'HTML Images', code: '<img src="img.jpg" alt="Img">' },
+              { title: 'HTML Buttons', code: '<button>Click Me</button>' },
+              { title: 'HTML Lists', code: '<ul>\n  <li>Item 1</li>\n  <li>Item 2</li>\n</ul>' },
+              { title: 'HTML Tables', code: '<table>\n  <tr>\n    <td>Cell 1</td>\n  </tr>\n</table>' },
+              { title: 'HTML Forms', code: '<form>\n  <input type="text">\n</form>' },
+              { title: 'CSS Colors', code: 'p {\n  color: red;\n}' },
+              { title: 'CSS Backgrounds', code: 'body {\n  background: blue;\n}' },
+              { title: 'CSS Borders', code: 'div {\n  border: 1px solid;\n}' },
+              { title: 'CSS Margins', code: 'p {\n  margin: 20px;\n}' },
+              { title: 'CSS Padding', code: 'div {\n  padding: 10px;\n}' },
+              { title: 'CSS Fonts', code: 'body {\n  font-family: Arial;\n}' },
+              { title: 'CSS Flexbox', code: '.flex {\n  display: flex;\n}' },
+              { title: 'CSS Grid', code: '.grid {\n  display: grid;\n}' },
+              { title: 'CSS Transitions', code: 'div {\n  transition: 1s;\n}' },
+              { title: 'CSS Animations', code: '@keyframes anim {\n  from { opacity: 0; }\n}' },
+              { title: 'CSS Shadows', code: 'div {\n  box-shadow: 2px 2px;\n}' },
+              { title: 'CSS Rounded Corners', code: 'div {\n  border-radius: 5px;\n}' },
+              { title: 'CSS Media Queries', code: '@media (max-width: 600px) {\n  ...\n}' },
+              { title: 'CSS Variables', code: ':root {\n  --color: red;\n}' },
+              { title: 'CSS Z-index', code: 'div {\n  z-index: 10;\n}' },
+              { title: 'HTML Divs', code: '<div>Block Element</div>' },
+              { title: 'HTML Spans', code: '<span>Inline Element</span>' },
+              { title: 'HTML Inputs', code: '<input type="checkbox">' },
+              { title: 'HTML Select', code: '<select>\n  <option>1</option>\n</select>' },
+              { title: 'CSS Opacity', code: 'img {\n  opacity: 0.5;\n}' },
+            ].map((ex, i) => (
+              <div key={i} className="bg-gray-50 p-4 rounded-xl border border-gray-200 hover:border-green-500 transition-colors group">
+                <h4 className="font-bold mb-2 text-sm text-gray-700 group-hover:text-green-600">{ex.title}</h4>
+                <pre className="bg-gray-900 text-green-400 p-3 rounded-lg text-[10px] font-mono overflow-x-auto">
+                  {ex.code}
+                </pre>
+              </div>
+            ))}
+          </div>
+          <div className="mt-8 text-center">
+            <Link to="/course/html-css" className="inline-flex items-center gap-2 bg-green-600 text-white px-8 py-3 rounded-full font-bold hover:bg-green-700 transition-colors">
+              View All 500+ Examples <ArrowRight className="w-5 h-5" />
+            </Link>
+          </div>
+        </div>
+
+        {/* JavaScript Section */}
+        <div className="bg-white rounded-[3rem] p-8 md:p-16 mb-20 flex flex-col md:flex-row items-center gap-12 border border-gray-100 shadow-sm relative overflow-hidden">
+          <div className="absolute top-0 left-0 w-1 h-full bg-brand-gradient opacity-20"></div>
+          <div className="flex-1">
+            <h2 className="text-5xl md:text-7xl font-black mb-6 tracking-tighter">JavaScript</h2>
+            <p className="text-xl text-gray-600 mb-10 leading-relaxed">The language for programming web pages. Add interactivity and dynamic behavior to your sites.</p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link to="/course/javascript" className="bg-brand-gradient text-white text-center px-10 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-brand-turquoise/20 transition-all">
+                Learn JavaScript
+              </Link>
+              <Link to="/course/javascript" className="bg-white text-gray-900 border border-gray-200 text-center px-10 py-4 rounded-full font-bold hover:bg-gray-50 transition-all">
+                JS Reference
+              </Link>
+            </div>
+          </div>
+          <div className="flex-1 w-full bg-gray-50 p-8 rounded-3xl shadow-xl border border-gray-100 font-mono text-sm relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-1 bg-brand-gradient"></div>
+            <div className="flex items-center gap-2 mb-6">
+              <div className="w-3 h-3 rounded-full bg-red-400"></div>
+              <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
+              <div className="w-3 h-3 rounded-full bg-green-400"></div>
+              <span className="ml-2 text-gray-400 text-xs">script.js</span>
+            </div>
+            <pre className="text-gray-800 overflow-x-auto">
+              {`<button onclick="myFunction()">Click Me!</button>
+
+<script>
+function myFunction() {
+  let x = document.getElementById("demo");
+  x.style.fontSize = "25px";
+  x.style.color = "red";
+}
+</script>`}
+            </pre>
+          </div>
+        </div>
+
+        {/* Python Section */}
+        <div className="bg-white rounded-[3rem] p-8 md:p-16 mb-20 flex flex-col md:flex-row-reverse items-center gap-12 border border-gray-100 shadow-sm relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-1 h-full bg-brand-gradient opacity-20"></div>
+          <div className="flex-1">
+            <h2 className="text-5xl md:text-7xl font-black mb-6 tracking-tighter">Python</h2>
+            <p className="text-xl text-gray-600 mb-10 leading-relaxed">A popular programming language for data science, AI, and web development. Known for its readability.</p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link to="/course/python" className="bg-brand-gradient text-white text-center px-10 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-brand-turquoise/20 transition-all">
+                Learn Python
+              </Link>
+              <Link to="/course/python" className="bg-white text-gray-900 border border-gray-200 text-center px-10 py-4 rounded-full font-bold hover:bg-gray-50 transition-all">
+                Python Reference
+              </Link>
+            </div>
+          </div>
+          <div className="flex-1 w-full bg-gray-50 p-8 rounded-3xl shadow-xl border border-gray-100 font-mono text-sm relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-1 bg-brand-gradient"></div>
+            <div className="flex items-center gap-2 mb-6">
+              <div className="w-3 h-3 rounded-full bg-red-400"></div>
+              <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
+              <div className="w-3 h-3 rounded-full bg-green-400"></div>
+              <span className="ml-2 text-gray-400 text-xs">main.py</span>
+            </div>
+            <pre className="text-gray-800 overflow-x-auto">
+              {`if 5 > 2:
+  print("Five is greater than two!")`}
+            </pre>
+          </div>
+        </div>
+
+        {/* Java Section */}
+        <div className="bg-white rounded-[3rem] p-8 md:p-16 mb-20 flex flex-col md:flex-row items-center gap-12 border border-gray-100 shadow-sm relative overflow-hidden">
+          <div className="absolute top-0 left-0 w-1 h-full bg-brand-gradient opacity-20"></div>
+          <div className="flex-1">
+            <h2 className="text-5xl md:text-7xl font-black mb-6 tracking-tighter">Java</h2>
+            <p className="text-xl text-gray-600 mb-10 leading-relaxed">A high-level, class-based, object-oriented programming language designed to have as few implementation dependencies as possible.</p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link to="/course/java" className="bg-brand-gradient text-white text-center px-10 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-brand-turquoise/20 transition-all">
+                Learn Java
+              </Link>
+              <Link to="/course/java" className="bg-white text-gray-900 border border-gray-200 text-center px-10 py-4 rounded-full font-bold hover:bg-gray-50 transition-all">
+                Java Reference
+              </Link>
+            </div>
+          </div>
+          <div className="flex-1 w-full bg-gray-50 p-8 rounded-3xl shadow-xl border border-gray-100 font-mono text-sm relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-1 bg-brand-gradient"></div>
+            <div className="flex items-center gap-2 mb-6">
+              <div className="w-3 h-3 rounded-full bg-red-400"></div>
+              <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
+              <div className="w-3 h-3 rounded-full bg-green-400"></div>
+              <span className="ml-2 text-gray-400 text-xs">Main.java</span>
+            </div>
+            <pre className="text-gray-800 overflow-x-auto">
+              {`public class Main {
+  public static void main(String[] args) {
+    System.out.println("Hello World");
+  }
+}`}
+            </pre>
+          </div>
+        </div>
+
+        {/* C++ Section */}
+        <div className="bg-white rounded-[3rem] p-8 md:p-16 mb-20 flex flex-col md:flex-row-reverse items-center gap-12 border border-gray-100 shadow-sm relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-1 h-full bg-brand-gradient opacity-20"></div>
+          <div className="flex-1">
+            <h2 className="text-5xl md:text-7xl font-black mb-6 tracking-tighter">C++</h2>
+            <p className="text-xl text-gray-600 mb-10 leading-relaxed">A powerful general-purpose programming language. Used for system/software development and game programming.</p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link to="/course/cpp" className="bg-brand-gradient text-white text-center px-10 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-brand-turquoise/20 transition-all">
+                Learn C++
+              </Link>
+              <Link to="/course/cpp" className="bg-white text-gray-900 border border-gray-200 text-center px-10 py-4 rounded-full font-bold hover:bg-gray-50 transition-all">
+                C++ Reference
+              </Link>
+            </div>
+          </div>
+          <div className="flex-1 w-full bg-gray-50 p-8 rounded-3xl shadow-xl border border-gray-100 font-mono text-sm relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-1 bg-brand-gradient"></div>
+            <div className="flex items-center gap-2 mb-6">
+              <div className="w-3 h-3 rounded-full bg-red-400"></div>
+              <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
+              <div className="w-3 h-3 rounded-full bg-green-400"></div>
+              <span className="ml-2 text-gray-400 text-xs">main.cpp</span>
+            </div>
+            <pre className="text-gray-800 overflow-x-auto">
+              {`#include <iostream>
+using namespace std;
+
+int main() {
+  cout << "Hello World!";
+  return 0;
+}`}
+            </pre>
+          </div>
+        </div>
+
+        {/* C Section */}
+        <div className="bg-white rounded-[3rem] p-8 md:p-16 mb-20 flex flex-col md:flex-row items-center gap-12 border border-gray-100 shadow-sm relative overflow-hidden">
+          <div className="absolute top-0 left-0 w-1 h-full bg-brand-gradient opacity-20"></div>
+          <div className="flex-1">
+            <h2 className="text-5xl md:text-7xl font-black mb-6 tracking-tighter">C</h2>
+            <p className="text-xl text-gray-600 mb-10 leading-relaxed">A general-purpose programming language that has been around for a long time. The "mother" of many modern languages.</p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link to="/course/c" className="bg-brand-gradient text-white text-center px-10 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-brand-turquoise/20 transition-all">
+                Learn C
+              </Link>
+              <Link to="/course/c" className="bg-white text-gray-900 border border-gray-200 text-center px-10 py-4 rounded-full font-bold hover:bg-gray-50 transition-all">
+                C Reference
+              </Link>
+            </div>
+          </div>
+          <div className="flex-1 w-full bg-gray-50 p-8 rounded-3xl shadow-xl border border-gray-100 font-mono text-sm relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-1 bg-brand-gradient"></div>
+            <div className="flex items-center gap-2 mb-6">
+              <div className="w-3 h-3 rounded-full bg-red-400"></div>
+              <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
+              <div className="w-3 h-3 rounded-full bg-green-400"></div>
+              <span className="ml-2 text-gray-400 text-xs">main.c</span>
+            </div>
+            <pre className="text-gray-800 overflow-x-auto">
+              {`#include <stdio.h>
+
+int main() {
+  printf("Hello World!");
+  return 0;
+}`}
+            </pre>
+          </div>
+        </div>
+
+        {/* SQL Section */}
+        <div className="bg-white rounded-[3rem] p-8 md:p-16 mb-20 flex flex-col md:flex-row-reverse items-center gap-12 border border-gray-100 shadow-sm relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-1 h-full bg-brand-gradient opacity-20"></div>
+          <div className="flex-1">
+            <h2 className="text-5xl md:text-7xl font-black mb-6 tracking-tighter">SQL</h2>
+            <p className="text-xl text-gray-600 mb-10 leading-relaxed">The standard language for accessing and manipulating databases. Essential for backend development.</p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link to="/course/sql" className="bg-brand-gradient text-white text-center px-10 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-brand-turquoise/20 transition-all">
+                Learn SQL
+              </Link>
+              <Link to="/course/sql" className="bg-white text-gray-900 border border-gray-200 text-center px-10 py-4 rounded-full font-bold hover:bg-gray-50 transition-all">
+                SQL Reference
+              </Link>
+            </div>
+          </div>
+          <div className="flex-1 w-full bg-gray-50 p-8 rounded-3xl shadow-xl border border-gray-100 font-mono text-sm relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-1 bg-brand-gradient"></div>
+            <div className="flex items-center gap-2 mb-6">
+              <div className="w-3 h-3 rounded-full bg-red-400"></div>
+              <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
+              <div className="w-3 h-3 rounded-full bg-green-400"></div>
+              <span className="ml-2 text-gray-400 text-xs">query.sql</span>
+            </div>
+            <pre className="text-gray-800 overflow-x-auto">
+              {`SELECT * FROM Customers
+WHERE Country='Mexico';`}
+            </pre>
+          </div>
+        </div>
+
+        {/* PHP Section */}
+        <div className="bg-white rounded-[3rem] p-8 md:p-16 mb-20 flex flex-col md:flex-row items-center gap-12 border border-gray-100 shadow-sm relative overflow-hidden">
+          <div className="absolute top-0 left-0 w-1 h-full bg-brand-gradient opacity-20"></div>
+          <div className="flex-1">
+            <h2 className="text-5xl md:text-7xl font-black mb-6 tracking-tighter">PHP</h2>
+            <p className="text-xl text-gray-600 mb-10 leading-relaxed">A popular general-purpose scripting language that is especially suited to web development and can be embedded into HTML.</p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link to="/course/php" className="bg-brand-gradient text-white text-center px-10 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-brand-turquoise/20 transition-all">
+                Learn PHP
+              </Link>
+              <Link to="/course/php" className="bg-white text-gray-900 border border-gray-200 text-center px-10 py-4 rounded-full font-bold hover:bg-gray-50 transition-all">
+                PHP Reference
+              </Link>
+            </div>
+          </div>
+          <div className="flex-1 w-full bg-gray-50 p-8 rounded-3xl shadow-xl border border-gray-100 font-mono text-sm relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-1 bg-brand-gradient"></div>
+            <div className="flex items-center gap-2 mb-6">
+              <div className="w-3 h-3 rounded-full bg-red-400"></div>
+              <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
+              <div className="w-3 h-3 rounded-full bg-green-400"></div>
+              <span className="ml-2 text-gray-400 text-xs">index.php</span>
+            </div>
+            <pre className="text-gray-800 overflow-x-auto">
+              {`<?php
+echo "Hello World!";
+?>`}
+            </pre>
+          </div>
+        </div>
+
+        {/* React Section */}
+        <div className="bg-white rounded-[3rem] p-8 md:p-16 mb-20 flex flex-col md:flex-row-reverse items-center gap-12 border border-gray-100 shadow-sm relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-1 h-full bg-brand-gradient opacity-20"></div>
+          <div className="flex-1">
+            <h2 className="text-5xl md:text-7xl font-black mb-6 tracking-tighter">React</h2>
+            <p className="text-xl text-gray-600 mb-10 leading-relaxed">A JavaScript library for building user interfaces. Create complex UIs from small and isolated pieces of code called "components".</p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link to="/courses" className="bg-brand-gradient text-white text-center px-10 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-brand-turquoise/20 transition-all">
+                Learn React
+              </Link>
+              <Link to="/courses" className="bg-white text-gray-900 border border-gray-200 text-center px-10 py-4 rounded-full font-bold hover:bg-gray-50 transition-all">
+                React Reference
+              </Link>
+            </div>
+          </div>
+          <div className="flex-1 w-full bg-gray-50 p-8 rounded-3xl shadow-xl border border-gray-100 font-mono text-sm relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-1 bg-brand-gradient"></div>
+            <div className="flex items-center gap-2 mb-6">
+              <div className="w-3 h-3 rounded-full bg-red-400"></div>
+              <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
+              <div className="w-3 h-3 rounded-full bg-green-400"></div>
+              <span className="ml-2 text-gray-400 text-xs">App.js</span>
+            </div>
+            <pre className="text-gray-800 overflow-x-auto">
+              {`function Hello() {
+  return <h1>Hello World!</h1>;
+}
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<Hello />);`}
+            </pre>
+          </div>
+        </div>
+
+        {/* Ruby Section */}
+        <div className="bg-white rounded-[3rem] p-8 md:p-16 mb-20 flex flex-col md:flex-row items-center gap-12 border border-gray-100 shadow-sm relative overflow-hidden">
+          <div className="absolute top-0 left-0 w-1 h-full bg-brand-gradient opacity-20"></div>
+          <div className="flex-1">
+            <h2 className="text-5xl md:text-7xl font-black mb-6 tracking-tighter">Ruby</h2>
+            <p className="text-xl text-gray-600 mb-10 leading-relaxed">A dynamic, open source programming language with a focus on simplicity and productivity. It has an elegant syntax that is natural to read and easy to write.</p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link to="/course/ruby" className="bg-brand-gradient text-white text-center px-10 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-brand-turquoise/20 transition-all">
+                Learn Ruby
+              </Link>
+              <Link to="/course/ruby" className="bg-white text-gray-900 border border-gray-200 text-center px-10 py-4 rounded-full font-bold hover:bg-gray-50 transition-all">
+                Ruby Reference
+              </Link>
+            </div>
+          </div>
+          <div className="flex-1 w-full bg-gray-50 p-8 rounded-3xl shadow-xl border border-gray-100 font-mono text-sm relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-1 bg-brand-gradient"></div>
+            <div className="flex items-center gap-2 mb-6">
+              <div className="w-3 h-3 rounded-full bg-red-400"></div>
+              <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
+              <div className="w-3 h-3 rounded-full bg-green-400"></div>
+              <span className="ml-2 text-gray-400 text-xs">main.rb</span>
+            </div>
+            <pre className="text-gray-800 overflow-x-auto">
+              {`puts "Hello World!"`}
+            </pre>
+          </div>
+        </div>
+
+        {/* Go Section */}
+        <div className="bg-white rounded-[3rem] p-8 md:p-16 mb-20 flex flex-col md:flex-row-reverse items-center gap-12 border border-gray-100 shadow-sm relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-1 h-full bg-brand-gradient opacity-20"></div>
+          <div className="flex-1">
+            <h2 className="text-5xl md:text-7xl font-black mb-6 tracking-tighter">Go</h2>
+            <p className="text-xl text-gray-600 mb-10 leading-relaxed">An open source programming language that makes it easy to build simple, reliable, and efficient software. Developed by Google.</p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link to="/course/go" className="bg-brand-gradient text-white text-center px-10 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-brand-turquoise/20 transition-all">
+                Learn Go
+              </Link>
+              <Link to="/course/go" className="bg-white text-gray-900 border border-gray-200 text-center px-10 py-4 rounded-full font-bold hover:bg-gray-50 transition-all">
+                Go Reference
+              </Link>
+            </div>
+          </div>
+          <div className="flex-1 w-full bg-gray-50 p-8 rounded-3xl shadow-xl border border-gray-100 font-mono text-sm relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-1 bg-brand-gradient"></div>
+            <div className="flex items-center gap-2 mb-6">
+              <div className="w-3 h-3 rounded-full bg-red-400"></div>
+              <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
+              <div className="w-3 h-3 rounded-full bg-green-400"></div>
+              <span className="ml-2 text-gray-400 text-xs">main.go</span>
+            </div>
+            <pre className="text-gray-800 overflow-x-auto">
+              {`package main
+import "fmt"
+
+func main() {
+  fmt.Println("Hello World")
+}`}
+            </pre>
+          </div>
+        </div>
+
+        {/* Rust Section */}
+        <div className="bg-white rounded-[3rem] p-8 md:p-16 mb-20 flex flex-col md:flex-row items-center gap-12 border border-gray-100 shadow-sm relative overflow-hidden">
+          <div className="absolute top-0 left-0 w-1 h-full bg-brand-gradient opacity-20"></div>
+          <div className="flex-1">
+            <h2 className="text-5xl md:text-7xl font-black mb-6 tracking-tighter">Rust</h2>
+            <p className="text-xl text-gray-600 mb-10 leading-relaxed">A multi-paradigm, general-purpose programming language designed for performance and safety, especially safe concurrency.</p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link to="/course/rust" className="bg-brand-gradient text-white text-center px-10 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-brand-turquoise/20 transition-all">
+                Learn Rust
+              </Link>
+              <Link to="/course/rust" className="bg-white text-gray-900 border border-gray-200 text-center px-10 py-4 rounded-full font-bold hover:bg-gray-50 transition-all">
+                Rust Reference
+              </Link>
+            </div>
+          </div>
+          <div className="flex-1 w-full bg-gray-50 p-8 rounded-3xl shadow-xl border border-gray-100 font-mono text-sm relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-1 bg-brand-gradient"></div>
+            <div className="flex items-center gap-2 mb-6">
+              <div className="w-3 h-3 rounded-full bg-red-400"></div>
+              <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
+              <div className="w-3 h-3 rounded-full bg-green-400"></div>
+              <span className="ml-2 text-gray-400 text-xs">main.rs</span>
+            </div>
+            <pre className="text-gray-800 overflow-x-auto">
+              {`fn main() {
+    println!("Hello World!");
+}`}
+            </pre>
+          </div>
+        </div>
+
+        {/* Node.js Section */}
+        <div className="bg-white rounded-[3rem] p-8 md:p-16 mb-20 flex flex-col md:flex-row items-center gap-12 border border-gray-100 shadow-sm relative overflow-hidden">
+          <div className="absolute top-0 left-0 w-1 h-full bg-brand-gradient opacity-20"></div>
+          <div className="flex-1">
+            <h2 className="text-5xl md:text-7xl font-black mb-6 tracking-tighter">Node.js</h2>
+            <p className="text-xl text-gray-600 mb-10 leading-relaxed">An open-source, cross-platform, JavaScript runtime environment that executes JavaScript code outside a web browser.</p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link to="/courses" className="bg-brand-gradient text-white text-center px-10 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-brand-turquoise/20 transition-all">
+                Learn Node.js
+              </Link>
+              <Link to="/courses" className="bg-white text-gray-900 border border-gray-200 text-center px-10 py-4 rounded-full font-bold hover:bg-gray-50 transition-all">
+                Node.js Reference
+              </Link>
+            </div>
+          </div>
+          <div className="flex-1 w-full bg-gray-50 p-8 rounded-3xl shadow-xl border border-gray-100 font-mono text-sm relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-1 bg-brand-gradient"></div>
+            <div className="flex items-center gap-2 mb-6">
+              <div className="w-3 h-3 rounded-full bg-red-400"></div>
+              <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
+              <div className="w-3 h-3 rounded-full bg-green-400"></div>
+              <span className="ml-2 text-gray-400 text-xs">server.js</span>
+            </div>
+            <pre className="text-gray-800 overflow-x-auto">
+              {`const http = require('http');
+
+http.createServer(function (req, res) {
+  res.writeHead(200, {'Content-Type': 'text/plain'});
+  res.end('Hello World!');
+}).listen(8080);`}
+            </pre>
+          </div>
+        </div>
+
+        {/* TypeScript Section */}
+        <div className="bg-white rounded-[3rem] p-8 md:p-16 mb-20 flex flex-col md:flex-row-reverse items-center gap-12 border border-gray-100 shadow-sm relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-1 h-full bg-brand-gradient opacity-20"></div>
+          <div className="flex-1">
+            <h2 className="text-5xl md:text-7xl font-black mb-6 tracking-tighter">TypeScript</h2>
+            <p className="text-xl text-gray-600 mb-10 leading-relaxed">A strongly typed programming language that builds on JavaScript, giving you better tooling at any scale.</p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link to="/course/typescript" className="bg-brand-gradient text-white text-center px-10 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-brand-turquoise/20 transition-all">
+                Learn TypeScript
+              </Link>
+              <Link to="/course/typescript" className="bg-white text-gray-900 border border-gray-200 text-center px-10 py-4 rounded-full font-bold hover:bg-gray-50 transition-all">
+                TS Reference
+              </Link>
+            </div>
+          </div>
+          <div className="flex-1 w-full bg-gray-50 p-8 rounded-3xl shadow-xl border border-gray-100 font-mono text-sm relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-1 bg-brand-gradient"></div>
+            <div className="flex items-center gap-2 mb-6">
+              <div className="w-3 h-3 rounded-full bg-red-400"></div>
+              <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
+              <div className="w-3 h-3 rounded-full bg-green-400"></div>
+              <span className="ml-2 text-gray-400 text-xs">index.ts</span>
+            </div>
+            <pre className="text-gray-800 overflow-x-auto">
+              {`interface User {
+  name: string;
+  id: number;
+}
+
+const user: User = {
+  name: "Hayes",
+  id: 0,
+};`}
+            </pre>
+          </div>
+        </div>
+
+        {/* Kotlin Section */}
+        <div className="bg-white rounded-[3rem] p-8 md:p-16 mb-20 flex flex-col md:flex-row items-center gap-12 border border-gray-100 shadow-sm relative overflow-hidden">
+          <div className="absolute top-0 left-0 w-1 h-full bg-brand-gradient opacity-20"></div>
+          <div className="flex-1">
+            <h2 className="text-5xl md:text-7xl font-black mb-6 tracking-tighter">Kotlin</h2>
+            <p className="text-xl text-gray-600 mb-10 leading-relaxed">A cross-platform, statically typed, general-purpose programming language with type inference. Kotlin is designed to interoperate fully with Java.</p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link to="/course/kotlin" className="bg-brand-gradient text-white text-center px-10 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-brand-turquoise/20 transition-all">
+                Learn Kotlin
+              </Link>
+              <Link to="/course/kotlin" className="bg-white text-gray-900 border border-gray-200 text-center px-10 py-4 rounded-full font-bold hover:bg-gray-50 transition-all">
+                Kotlin Reference
+              </Link>
+            </div>
+          </div>
+          <div className="flex-1 w-full bg-gray-50 p-8 rounded-3xl shadow-xl border border-gray-100 font-mono text-sm relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-1 bg-brand-gradient"></div>
+            <div className="flex items-center gap-2 mb-6">
+              <div className="w-3 h-3 rounded-full bg-red-400"></div>
+              <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
+              <div className="w-3 h-3 rounded-full bg-green-400"></div>
+              <span className="ml-2 text-gray-400 text-xs">main.kt</span>
+            </div>
+            <pre className="text-gray-800 overflow-x-auto">
+              {`fun main() {
+    println("Hello World!")
+}`}
+            </pre>
+          </div>
+        </div>
+
+        {/* Swift Section */}
+        <div className="bg-white rounded-[3rem] p-8 md:p-16 mb-20 flex flex-col md:flex-row-reverse items-center gap-12 border border-gray-100 shadow-sm relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-1 h-full bg-brand-gradient opacity-20"></div>
+          <div className="flex-1">
+            <h2 className="text-5xl md:text-7xl font-black mb-6 tracking-tighter">Swift</h2>
+            <p className="text-xl text-gray-600 mb-10 leading-relaxed">A powerful and intuitive programming language for iOS, iPadOS, macOS, tvOS, and watchOS. Writing Swift code is interactive and fun.</p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link to="/course/swift" className="bg-brand-gradient text-white text-center px-10 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-brand-turquoise/20 transition-all">
+                Learn Swift
+              </Link>
+              <Link to="/course/swift" className="bg-white text-gray-900 border border-gray-200 text-center px-10 py-4 rounded-full font-bold hover:bg-gray-50 transition-all">
+                Swift Reference
+              </Link>
+            </div>
+          </div>
+          <div className="flex-1 w-full bg-gray-50 p-8 rounded-3xl shadow-xl border border-gray-100 font-mono text-sm relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-1 bg-brand-gradient"></div>
+            <div className="flex items-center gap-2 mb-6">
+              <div className="w-3 h-3 rounded-full bg-red-400"></div>
+              <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
+              <div className="w-3 h-3 rounded-full bg-green-400"></div>
+              <span className="ml-2 text-gray-400 text-xs">main.swift</span>
+            </div>
+            <pre className="text-gray-800 overflow-x-auto">
+              {`print("Hello, World!")`}
+            </pre>
+          </div>
+        </div>
+
+        {/* Assembly Section */}
+        <div className="bg-white rounded-[3rem] p-8 md:p-16 mb-20 flex flex-col md:flex-row items-center gap-12 border border-gray-100 shadow-sm relative overflow-hidden">
+          <div className="absolute top-0 left-0 w-1 h-full bg-brand-gradient opacity-20"></div>
+          <div className="flex-1">
+            <h2 className="text-5xl md:text-7xl font-black mb-6 tracking-tighter">Assembly</h2>
+            <p className="text-xl text-gray-600 mb-10 leading-relaxed">A low-level programming language for a computer or other programmable device. It is specific to a particular computer architecture.</p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link to="/course/assembly" className="bg-brand-gradient text-white text-center px-10 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-brand-turquoise/20 transition-all">
+                Learn Assembly
+              </Link>
+              <Link to="/course/assembly" className="bg-white text-gray-900 border border-gray-200 text-center px-10 py-4 rounded-full font-bold hover:bg-gray-50 transition-all">
+                Assembly Reference
+              </Link>
+            </div>
+          </div>
+          <div className="flex-1 w-full bg-gray-50 p-8 rounded-3xl shadow-xl border border-gray-100 font-mono text-sm relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-1 bg-brand-gradient"></div>
+            <div className="flex items-center gap-2 mb-6">
+              <div className="w-3 h-3 rounded-full bg-red-400"></div>
+              <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
+              <div className="w-3 h-3 rounded-full bg-green-400"></div>
+              <span className="ml-2 text-gray-400 text-xs">main.asm</span>
+            </div>
+            <pre className="text-gray-800 overflow-x-auto">
+              {`section .data
+    msg db "Hello, World!", 0xa
+
+section .text
+    global _start
+
+_start:
+    mov eax, 4
+    mov ebx, 1
+    mov ecx, msg
+    mov edx, 13
+    int 0x80`}
+            </pre>
+          </div>
+        </div>
+
+        {/* R Section */}
+        <div className="bg-white rounded-[3rem] p-8 md:p-16 mb-20 flex flex-col md:flex-row-reverse items-center gap-12 border border-gray-100 shadow-sm relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-1 h-full bg-brand-gradient opacity-20"></div>
+          <div className="flex-1">
+            <h2 className="text-5xl md:text-7xl font-black mb-6 tracking-tighter">R</h2>
+            <p className="text-xl text-gray-600 mb-10 leading-relaxed">A programming language and free software environment for statistical computing and graphics supported by the R Foundation for Statistical Computing.</p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link to="/course/r" className="bg-brand-gradient text-white text-center px-10 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-brand-turquoise/20 transition-all">
+                Learn R
+              </Link>
+              <Link to="/course/r" className="bg-white text-gray-900 border border-gray-200 text-center px-10 py-4 rounded-full font-bold hover:bg-gray-50 transition-all">
+                R Reference
+              </Link>
+            </div>
+          </div>
+          <div className="flex-1 w-full bg-gray-50 p-8 rounded-3xl shadow-xl border border-gray-100 font-mono text-sm relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-1 bg-brand-gradient"></div>
+            <div className="flex items-center gap-2 mb-6">
+              <div className="w-3 h-3 rounded-full bg-red-400"></div>
+              <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
+              <div className="w-3 h-3 rounded-full bg-green-400"></div>
+              <span className="ml-2 text-gray-400 text-xs">main.r</span>
+            </div>
+            <pre className="text-gray-800 overflow-x-auto">
+              {`print("Hello World")`}
+            </pre>
+          </div>
+        </div>
+
+        {/* MATLAB Section */}
+        <div className="bg-white rounded-[3rem] p-8 md:p-16 mb-20 flex flex-col md:flex-row items-center gap-12 border border-gray-100 shadow-sm relative overflow-hidden">
+          <div className="absolute top-0 left-0 w-1 h-full bg-brand-gradient opacity-20"></div>
+          <div className="flex-1">
+            <h2 className="text-5xl md:text-7xl font-black mb-6 tracking-tighter">MATLAB</h2>
+            <p className="text-xl text-gray-600 mb-10 leading-relaxed">A proprietary multi-paradigm programming language and numeric computing environment developed by MathWorks.</p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link to="/course/matlab" className="bg-brand-gradient text-white text-center px-10 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-brand-turquoise/20 transition-all">
+                Learn MATLAB
+              </Link>
+              <Link to="/course/matlab" className="bg-white text-gray-900 border border-gray-200 text-center px-10 py-4 rounded-full font-bold hover:bg-gray-50 transition-all">
+                MATLAB Reference
+              </Link>
+            </div>
+          </div>
+          <div className="flex-1 w-full bg-gray-50 p-8 rounded-3xl shadow-xl border border-gray-100 font-mono text-sm relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-1 bg-brand-gradient"></div>
+            <div className="flex items-center gap-2 mb-6">
+              <div className="w-3 h-3 rounded-full bg-red-400"></div>
+              <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
+              <div className="w-3 h-3 rounded-full bg-green-400"></div>
+              <span className="ml-2 text-gray-400 text-xs">main.m</span>
+            </div>
+            <pre className="text-gray-800 overflow-x-auto">
+              {`disp('Hello World')`}
+            </pre>
+          </div>
+        </div>
+
+        {/* Dart Section */}
+        <div className="bg-white rounded-[3rem] p-8 md:p-16 mb-20 flex flex-col md:flex-row-reverse items-center gap-12 border border-gray-100 shadow-sm relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-1 h-full bg-brand-gradient opacity-20"></div>
+          <div className="flex-1">
+            <h2 className="text-5xl md:text-7xl font-black mb-6 tracking-tighter">Dart</h2>
+            <p className="text-xl text-gray-600 mb-10 leading-relaxed">A client-optimized language for fast apps on any platform. Developed by Google and used by Flutter.</p>
+            <div className="flex flex-col sm:flex-row gap-4">
+              <Link to="/course/dart" className="bg-brand-gradient text-white text-center px-10 py-4 rounded-full font-bold hover:shadow-lg hover:shadow-brand-turquoise/20 transition-all">
+                Learn Dart
+              </Link>
+              <Link to="/course/dart" className="bg-white text-gray-900 border border-gray-200 text-center px-10 py-4 rounded-full font-bold hover:bg-gray-50 transition-all">
+                Dart Reference
+              </Link>
+            </div>
+          </div>
+          <div className="flex-1 w-full bg-gray-50 p-8 rounded-3xl shadow-xl border border-gray-100 font-mono text-sm relative overflow-hidden">
+            <div className="absolute top-0 left-0 w-full h-1 bg-brand-gradient"></div>
+            <div className="flex items-center gap-2 mb-6">
+              <div className="w-3 h-3 rounded-full bg-red-400"></div>
+              <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
+              <div className="w-3 h-3 rounded-full bg-green-400"></div>
+              <span className="ml-2 text-gray-400 text-xs">main.dart</span>
+            </div>
+            <pre className="text-gray-800 overflow-x-auto">
+              {`void main() {
+  print('Hello, World!');
+}`}
+            </pre>
+          </div>
+        </div>
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-[#282a35] text-white py-16 px-4">
+        <div className="max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+          <div className="col-span-1 md:col-span-2">
+            <div className="flex items-center gap-2 mb-6">
+              <div className="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center">
+                <Code2 className="text-white w-6 h-6" />
+              </div>
+              <span className="text-2xl font-bold tracking-tighter">G-TECH</span>
+            </div>
+            <p className="text-gray-400 max-w-md">
+              G-TECH is optimized for learning, testing, and training. Examples might be simplified to improve reading and basic understanding. Tutorials, references, and examples are constantly reviewed to avoid errors, but we cannot warrant full correctness of all content.
+            </p>
+          </div>
+          <div>
+            <h4 className="font-bold mb-6 uppercase text-sm tracking-widest text-gray-500">Top Tutorials</h4>
+            <ul className="space-y-3 text-gray-300">
+              <li><Link to="/course/html-css" className="hover:text-white">HTML Tutorial</Link></li>
+              <li><Link to="/course/html-css" className="hover:text-white">CSS Tutorial</Link></li>
+              <li><Link to="/course/javascript" className="hover:text-white">JavaScript Tutorial</Link></li>
+              <li><Link to="/course/python" className="hover:text-white">Python Tutorial</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-bold mb-6 uppercase text-sm tracking-widest text-gray-500">Top References</h4>
+            <ul className="space-y-3 text-gray-300">
+              <li><Link to="/" className="hover:text-white">HTML Reference</Link></li>
+              <li><Link to="/" className="hover:text-white">CSS Reference</Link></li>
+              <li><Link to="/" className="hover:text-white">JS Reference</Link></li>
+              <li><Link to="/" className="hover:text-white">Python Reference</Link></li>
+            </ul>
+          </div>
+        </div>
+        <div className="max-w-[1400px] mx-auto mt-16 pt-8 border-t border-gray-800 text-center text-gray-500 text-sm">
+          © 2026 G-TECH Learning Platform. All rights reserved.
+        </div>
+      </footer>
+    </div>
+  );
+}
